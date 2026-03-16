@@ -1,0 +1,62 @@
+    Checking defivault-api v0.1.0 (C:\Users\Lenovo\PROJECT\Web3 Blockchain\apps\api)
+error: error returned from database: (code: 14) unable to open database file
+  --> src\models\position.rs:28:25
+   |
+28 |           let positions = sqlx::query_as!(
+   |  _________________________^
+29 | |             UserPosition,
+30 | |             r#"
+31 | |             SELECT 
+...  |
+38 | |             user_address
+39 | |         )
+   | |_________^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: (code: 14) unable to open database file
+  --> src\models\position.rs:51:24
+   |
+51 |           let position = sqlx::query_as!(
+   |  ________________________^
+52 | |             UserPosition,
+53 | |             r#"
+54 | |             SELECT 
+...  |
+62 | |             vault_id
+63 | |         )
+   | |_________^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: (code: 14) unable to open database file
+  --> src\models\vault.rs:22:22
+   |
+22 |           let vaults = sqlx::query_as!(
+   |  ______________________^
+23 | |             Vault,
+24 | |             r#"
+25 | |             SELECT 
+...  |
+30 | |             "#
+31 | |         )
+   | |_________^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: error returned from database: (code: 14) unable to open database file
+  --> src\models\vault.rs:39:21
+   |
+39 |           let vault = sqlx::query_as!(
+   |  _____________________^
+40 | |             Vault,
+41 | |             r#"
+42 | |             SELECT 
+...  |
+49 | |             vault_id
+50 | |         )
+   | |_________^
+   |
+   = note: this error originates in the macro `$crate::sqlx_macros::expand_query` which comes from the expansion of the macro `sqlx::query_as` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: could not compile `defivault-api` (bin "defivault-api") due to 4 previous errors

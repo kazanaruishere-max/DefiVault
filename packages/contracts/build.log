@@ -1,0 +1,8 @@
+Compiling 41 files with Solc 0.8.20
+Solc 0.8.20 finished in 632.50ms
+Error: Compiler run failed:
+Error (9582): Member "Deposited" not found or not visible after argument-dependent lookup in type(contract DeFiVault).
+   --> test/DeFiVault.t.sol:119:14:
+    |
+119 |         emit DeFiVault.Deposited(alice, 1000e6, 1000e6);
+    |              ^^^^^^^^^^^^^^^^^^^

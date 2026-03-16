@@ -1,0 +1,38 @@
+name: Backend API CI
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'apps/api/**'
+      - 'packages/database/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'apps/api/**'
+      - 'packages/database/**'
+
+jobs:
+  test:
+    name: Rust Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            apps/api
+
+      - name: Check Format
+        working-directory: ./apps/api
+        run: cargo fmt -- --check
+
+      - name: Clippy Lints
+        working-directory: ./apps/api
+        run: cargo clippy -- -D warnings
+
+      - name: Run Tests
+        working-directory: ./apps/api
+        run: cargo test

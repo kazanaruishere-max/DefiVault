@@ -1,0 +1,32 @@
+    Checking defivault-api v0.1.0 (C:\Users\Lenovo\PROJECT\Web3 Blockchain\apps\api)
+warning: field `rpc_url_sepolia` is never read
+ --> src\config.rs:7:9
+  |
+4 | pub struct Config {
+  |            ------ field in this struct
+...
+7 |     pub rpc_url_sepolia: String,
+  |         ^^^^^^^^^^^^^^^
+  |
+  = note: `Config` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `InternalServerError` is never constructed
+ --> src\errors.rs:9:5
+  |
+6 | pub enum ApiError {
+  |          -------- variant in this enum
+...
+9 |     InternalServerError(String),
+  |     ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `ApiError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: struct `PositionDto` is never constructed
+  --> src\models\position.rs:18:12
+   |
+18 | pub struct PositionDto {
+   |            ^^^^^^^^^^^
+
+warning: `defivault-api` (bin "defivault-api") generated 3 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.08s

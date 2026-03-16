@@ -1,0 +1,33 @@
+name: Smart Contracts CI
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'packages/contracts/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'packages/contracts/**'
+
+jobs:
+  test:
+    name: Foundry Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: nightly
+
+      - name: Build Contracts
+        working-directory: ./packages/contracts
+        run: forge build --sizes
+
+      - name: Run Tests
+        working-directory: ./packages/contracts
+        run: forge test -vvv
